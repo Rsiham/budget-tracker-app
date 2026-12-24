@@ -10,6 +10,9 @@ struct ContentView: View {
 }
 
 struct BudgetRootView: View {
+    @AppStorage("appAppearance")
+    private var appearance: AppAppearance = .system
+
     @StateObject private var viewModel: BudgetViewModel
 
     init(context: NSManagedObjectContext) {
@@ -42,17 +45,14 @@ struct BudgetRootView: View {
             }
 
             NavigationStack {
-                ContentUnavailableView(
-                    "Settings",
-                    systemImage: "gearshape"
-                )
-                .navigationTitle("Settings")
+                SettingsView()
             }
             .tabItem {
                 Label("Settings", systemImage: "gearshape")
             }
         }
         .tint(BudgetTheme.primary)
+        .preferredColorScheme(appearance.colorScheme)
     }
 }
 
